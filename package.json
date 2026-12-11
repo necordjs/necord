@@ -98,7 +98,7 @@
 		"eslint-plugin-prettier": "5.5.7",
 		"husky": "9.1.7",
 		"lint-staged": "17.7.0",
-		"oxlint": "1.96.0",
+		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"prettier": "3.10.2",
 		"reflect-metadata": "0.2.2",
