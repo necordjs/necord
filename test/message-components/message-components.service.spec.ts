@@ -74,4 +74,14 @@ describe('MessageComponentsService', () => {
 		service.remove(type, customId);
 		expect(service.get(type, customId)).toBeUndefined();
 	});
+	it('should remove a component by a runtime custom id that matches the pattern', () => {
+		const component = new MessageComponentDiscovery({
+			type: ComponentType.Button,
+			customId: 'remove-:id'
+		});
+		service.add(component);
+
+		service.remove(ComponentType.Button, 'remove-123');
+		expect(service.get(ComponentType.Button, 'remove-123')).toBeUndefined();
+	});
 });

@@ -38,6 +38,12 @@ export class MessageComponentsService {
 	}
 
 	public remove(type: MessageComponentMeta['type'], customId: MessageComponentMeta['customId']) {
+		const component = this.get(type, customId);
+		if (component) {
+			this.cache.delete(this.componentName(type, component.getCustomId()));
+			return;
+		}
+
 		this.cache.delete(this.componentName(type, customId));
 	}
 }

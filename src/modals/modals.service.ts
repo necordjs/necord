@@ -31,6 +31,12 @@ export class ModalsService {
 	}
 
 	public remove(customId: string) {
+		const modal = this.get(customId);
+		if (modal) {
+			this.cache.delete(modal.getCustomId());
+			return;
+		}
+
 		this.cache.delete(customId);
 	}
 }

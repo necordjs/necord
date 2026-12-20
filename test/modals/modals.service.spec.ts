@@ -50,4 +50,12 @@ describe('ModalsService', () => {
 		service.remove('remove-me');
 		expect(service.get('remove-me')).toBeUndefined();
 	});
+
+	it('should remove a modal by a runtime custom id that matches the pattern', () => {
+		const modal = new ModalDiscovery({ customId: 'remove-:id' });
+		service.add(modal);
+
+		service.remove('remove-123');
+		expect(service.get('remove-123')).toBeUndefined();
+	});
 });
