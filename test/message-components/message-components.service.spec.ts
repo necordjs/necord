@@ -84,4 +84,24 @@ describe('MessageComponentsService', () => {
 		service.remove(ComponentType.Button, 'remove-123');
 		expect(service.get(ComponentType.Button, 'remove-123')).toBeUndefined();
 	});
+
+	it('should prefer an exact custom id over a matching pattern', () => {
+		const pattern = new MessageComponentDiscovery({
+			type: ComponentType.Button,
+			customId: 'user-:id'
+		});
+		const exact = new MessageComponentDiscovery({
+			type: ComponentType.Button,
+			customId: 'user-admin'
+		});
+		service.add(pattern);
+		service.add(exact);
+
+		expect(service.get(ComponentType.Button, 'user-admin')).toBe(exact);
+		expect(service.get(ComponentType.Button, 'user-123')).toBe(pattern);
+
+		service.remove(ComponentType.Button, 'user-admin');
+		expect(service.cache.has(componentName(ComponentType.Button, 'user-admin'))).toBe(false);
+		expect(service.cache.has(componentName(ComponentType.Button, 'user-:id'))).toBe(true);
+	});
 });
