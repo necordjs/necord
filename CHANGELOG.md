@@ -1,5 +1,11 @@
 # Changelog
 
+## [7.1.2](https://github.com/necordjs/necord/compare/v7.1.1...v7.1.2) (2026-12-21)
+
+### Bug Fixes
+
+* **core:** remove discoveries by runtime custom id ([#1955](https://github.com/necordjs/necord/issues/1955)) ([2ee0ef0](https://github.com/necordjs/necord/commit/2ee0ef0f07cc6b6fdec6df6772f1122ff9aa34cc))
+
 ## [7.1.1](https://github.com/necordjs/necord/compare/v7.1.0...v7.1.1) (2026-10-28)
 
 ## [7.1.0](https://github.com/necordjs/necord/compare/v7.0.0...v7.1.0) (2026-10-28)
