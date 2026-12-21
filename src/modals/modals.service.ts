@@ -23,14 +23,14 @@ export class ModalsService {
 	}
 
 	public get(customId: string) {
-		for (const modal of this.cache.values()) {
-			if (modal.matcher(customId)) {
-				return modal;
-			}
-		}
+		return this.cache.get(customId) ?? this.cache.find(modal => !!modal.matcher(customId));
 	}
 
 	public remove(customId: string) {
-		this.cache.delete(customId);
+		const modal = this.get(customId);
+
+		if (modal) {
+			this.cache.delete(modal.getCustomId());
+		}
 	}
 }

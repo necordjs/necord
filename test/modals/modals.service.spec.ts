@@ -50,4 +50,26 @@ describe('ModalsService', () => {
 		service.remove('remove-me');
 		expect(service.get('remove-me')).toBeUndefined();
 	});
+
+	it('should remove a modal by a runtime custom id that matches the pattern', () => {
+		const modal = new ModalDiscovery({ customId: 'remove-:id' });
+		service.add(modal);
+
+		service.remove('remove-123');
+		expect(service.get('remove-123')).toBeUndefined();
+	});
+
+	it('should prefer an exact custom id over a matching pattern', () => {
+		const pattern = new ModalDiscovery({ customId: 'user-:id' });
+		const exact = new ModalDiscovery({ customId: 'user-admin' });
+		service.add(pattern);
+		service.add(exact);
+
+		expect(service.get('user-admin')).toBe(exact);
+		expect(service.get('user-123')).toBe(pattern);
+
+		service.remove('user-admin');
+		expect(service.cache.has('user-admin')).toBe(false);
+		expect(service.cache.has('user-:id')).toBe(true);
+	});
 });

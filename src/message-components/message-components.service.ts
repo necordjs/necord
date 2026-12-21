@@ -30,14 +30,16 @@ export class MessageComponentsService {
 	}
 
 	public get(type: MessageComponentMeta['type'], customId: MessageComponentMeta['customId']) {
-		for (const component of this.cache.values()) {
-			if (component.matcher(this.componentName(type, customId))) {
-				return component;
-			}
-		}
+		const name = this.componentName(type, customId);
+
+		return this.cache.get(name) ?? this.cache.find(component => !!component.matcher(name));
 	}
 
 	public remove(type: MessageComponentMeta['type'], customId: MessageComponentMeta['customId']) {
-		this.cache.delete(this.componentName(type, customId));
+		const component = this.get(type, customId);
+
+		if (component) {
+			this.cache.delete(this.componentName(type, component.getCustomId()));
+		}
 	}
 }
